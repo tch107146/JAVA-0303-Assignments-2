@@ -1,61 +1,42 @@
-\documentclass[11pt, a4paper]{article}
+\documentclass[conference, a4paper]{IEEEtran}
 
-% --- 基本頁面設定 ---
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
-
-% --- 圖片處理與定位套件 (修正重點) ---
 \usepackage{graphicx} 
-\usepackage{float} % 必須載入此套件才能使用 [H] 強制圖片定位
-
-% --- XeLaTeX 專用中文套件 ---
-% 使用 xeCJK 在 Windows 上處理中文是最穩定且推薦的方式
+\usepackage{float} 
 \usepackage{xeCJK}
 
-% 設定中文字體：微軟正黑體 (Windows 系統內建)
-\setCJKmainfont{Microsoft JhengHei}
+% --- 字型設定 ---
+\setCJKmainfont{標楷體} % 中文設定為標楷體
+\setmainfont{Times New Roman} % 英文設定為 Times New Roman
 
-% 設定英文字體：Arial (Windows 系統內建)
-\setmainfont{Arial}
-
-% --- 數學與表格套件 ---
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{enumitem}
 \setlist[itemize]{label=-}
-\usepackage{multicol}
 
-% --- 1. Title (標題) ---
-\title{\textbf{Analysis of Agent Adaptability and Memory Persistence in Machine Learning using Java}}
+\title{Analysis of Agent Adaptability and Memory Persistence in Machine Learning using Java}
 
-% --- 個人資訊 (已依照您的輸入更新) ---
-\author{蔡晟旭 \\ 
-Student ID: 1113405013 \\
-國立澎湖科技大學 資訊工程學系 \\
-National Penghu University of Science and Technology}
-\date{\today}
+\author{\IEEEauthorblockN{蔡晟旭 (Student ID: 1113405013)}
+\IEEEauthorblockA{國立澎湖科技大學 資訊工程學系 \\
+National Penghu University of Science and Technology}}
 
 \begin{document}
 
 \maketitle
 
-% --- 2. Abstract (摘要) ---
 \begin{abstract}
 本報告探討機器學習中智能體（Agent）的適應能力與記憶特性。透過 Java 實作基礎強化學習更新規則 $Q_{t+1} = (1 - \alpha) Q_t + \alpha r_t$，模擬智能體在不同學習率 ($\alpha$) 下面對環境獎勵變動時的反應。本實驗特別針對 $\alpha = 0.8$ 的高適應性情境進行數據分析。本專案原始碼已託管於 GitHub。
-\\ \\
-% --- 3. GitHub 網址 ---
+
+\vspace{0.2cm}
 \textbf{GitHub Repository:} https://github.com/tch107146/JAVA-0303-Assignments-2
 \end{abstract}
 
-% --- 4. Keywords (關鍵字) ---
-\noindent \textbf{Keywords:} Machine Learning, Reinforcement Learning, Q-value, Adaptability, Memory Persistence, Java.
+\begin{IEEEkeywords}
+Machine Learning, Reinforcement Learning, Q-value, Adaptability, Memory Persistence, Java.
+\end{IEEEkeywords}
 
-\begin{multicols}{2}
-
-% --- 5. Introduction (引言) ---
 \section{Introduction}
 在人工智慧領域，智能體如何平衡新舊資訊的權重是核心議題之一。本實驗透過 Java 程式模擬一個簡單的線性更新模型，觀察「學習率」參數如何決定智能體的行為特徵，特別是面對環境改變時的適應時間（Adapt time）。
 
-% --- 6. Methodology (研究方法) ---
 \section{Methodology}
 本模擬採用經典的指數加權移動平均公式來更新 Q 值：
 \begin{equation}
@@ -68,7 +49,6 @@ Q_{t+1} = (1 - \alpha) Q_t + \alpha r_t
     \item $r_t$：環境獎勵。
 \end{itemize}
 
-% --- 7. Implementation Details (實作細節) ---
 \section{Implementation Details}
 本程式實作了兩階段模擬流程：
 \begin{itemize}
@@ -77,13 +57,11 @@ Q_{t+1} = (1 - \alpha) Q_t + \alpha r_t
     \item \textbf{Encapsulation}: 使用 \texttt{LearningAgent} 類別。
 \end{itemize}
 
-% --- 8. Experimental Results (實驗結果) ---
 \section{Experimental Results}
 本次實驗重點觀察當 $\alpha = 0.8$ 時的系統表現。在該參數下，Q 值對獎勵的變動極為敏感。
 
-\begin{figure}[H] % 強制固定位置
+\begin{figure}[H] 
   \centering
-  % 檢查圖片是否存在，防止編譯失敗
   \IfFileExists{screenshot.png}{
     \includegraphics[width=0.9\columnwidth]{screenshot.png}
   }{
@@ -93,19 +71,14 @@ Q_{t+1} = (1 - \alpha) Q_t + \alpha r_t
   \label{fig:result}
 \end{figure}
 
-% --- 9. Discussion (討論) ---
 \section{Discussion}
 經實驗發現，$\alpha = 0.8$ 的智能體雖然能極快地在環境改變後調整評價，但其「固執分數（Stubborn Score）」極低，反映了適應性與記憶持久性之間的權衡關係。
 
-% --- 10. Conclusion (結論) ---
 \section{Conclusion}
 本作業成功模擬了參數 $\alpha$ 對智能體行為的影響。透過定量計算適應時間，加深了對強化學習底層邏輯與 Java 物件導向封裝的理解。
 
-% --- 11. References (參考文獻) ---
 \section{References}
 \noindent [1] H. Rui, \textit{Lecture 0: Preliminary Introduction}, NPU, 2025. \par
 \noindent [2] Robert M. May, "Simple mathematical models with very complicated dynamics," \textit{Nature}, 1976.
-
-\end{multicols}
 
 \end{document}
